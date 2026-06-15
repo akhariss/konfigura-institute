@@ -1,0 +1,1 @@
+Next.js (App Router), TypeScript, PostgreSQL (Supabase), Zod, Vitest, Playwright, GitHub Actions

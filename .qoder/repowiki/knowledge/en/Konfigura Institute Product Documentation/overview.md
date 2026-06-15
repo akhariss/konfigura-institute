@@ -1,0 +1,1 @@
+Defines product requirements, architecture, and implementation strategy for an API-first Learning Management System.

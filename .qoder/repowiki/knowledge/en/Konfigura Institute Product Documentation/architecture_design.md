@@ -1,0 +1,3 @@
+- Centralizes product strategy in `docs/prd.md`, detailing a Next.js App Router frontend with a strict Repository-Service-Controller backend pattern.
+- Specifies PostgreSQL (Supabase) as the data layer with Zod for schema validation across all API boundaries.
+- Establishes quality gates via Vitest for unit testing and Playwright for E2E validation, orchestrated by GitHub Actions CI/CD.

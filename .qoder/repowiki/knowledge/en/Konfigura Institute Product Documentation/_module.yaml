@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: ""
+title: Konfigura Institute Product Documentation
+scope:
+    - docs/
+    - .gitignore
+    - README.md
+    - LICENSE
+    - docs\prd.md
+source_files: []
+depends_on: []
+related_to: []

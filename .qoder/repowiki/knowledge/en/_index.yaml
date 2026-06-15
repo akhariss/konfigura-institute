@@ -1,0 +1,19 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: en-US
+branch: main
+exported_at: "2026-06-14T16:43:09Z"
+modules:
+    "":
+        dir_name: Konfigura Institute Product Documentation
+        title: Konfigura Institute Product Documentation
+        scope:
+            - docs/
+            - .gitignore
+            - README.md
+            - LICENSE
+            - docs\prd.md
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
