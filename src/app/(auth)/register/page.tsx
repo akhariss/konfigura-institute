@@ -35,17 +35,31 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: fullName, role: 'student' },
-        },
+      // 1. Call API route to create user + profile (uses admin client server-side)
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, full_name: fullName, confirmPassword }),
       });
 
-      if (signUpError) throw signUpError;
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || data.error || 'Registration failed');
 
-      router.push('/login?message=Check your email to confirm your account');
+      // 2. Sign in the user to create a session
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (signInError) {
+        // User created but login failed — redirect to login page
+        router.push('/login?message=Account created! Please sign in.');
+        return;
+      }
+
+      // 3. Redirect based on role (default: student)
+      router.push('/student/courses');
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Registration failed');
     } finally {
